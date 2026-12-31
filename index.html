@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STREAMNEXA — One Platform. Every Stream. Worldwide.</title>
+    <meta
+      name="description"
+      content="STREAMNEXA is a global all-in-one streaming discovery and creator platform. Discover authorized live streams, open-licensed movies, music, gaming, and launch your free creator channel worldwide."
+    />
+    <meta name="theme-color" content="#050914" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050914'/%3E%3Cpolygon points='24,18 48,32 24,46' fill='%2322D3EE'/%3E%3C/svg%3E"
+    />
+    <link rel="canonical" href="https://streamnexa.pages.dev/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="STREAMNEXA" />
+    <meta property="og:title" content="STREAMNEXA — One Platform. Every Stream. Worldwide." />
+    <meta
+      property="og:description"
+      content="Global streaming discovery & free creator platform combining authorized live channels, open-licensed cinema, creator video publishing, and multi-platform stream hubs."
+    />
+    <meta property="og:url" content="https://streamnexa.pages.dev/" />
+    <meta property="og:image" content="https://streamnexa.pages.dev/assets/hero-cinema.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="STREAMNEXA — One Platform. Every Stream. Worldwide." />
+    <meta
+      name="twitter:description"
+      content="Discover authorized live streams, open-licensed movies, music, gaming, and create your free global creator channel on STREAMNEXA."
+    />
+    <meta name="twitter:image" content="https://streamnexa.pages.dev/assets/hero-cinema.jpg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data: Organization + WebSite -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://streamnexa.pages.dev/#organization",
+            "name": "STREAMNEXA",
+            "url": "https://streamnexa.pages.dev/",
+            "logo": "https://streamnexa.pages.dev/logo.svg",
+            "description": "Global all-in-one streaming discovery and creator platform.",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "puneettakkar293@gmail.com",
+              "contactType": "customer support"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://streamnexa.pages.dev/#website",
+            "url": "https://streamnexa.pages.dev/",
+            "name": "STREAMNEXA",
+            "publisher": { "@id": "https://streamnexa.pages.dev/#organization" },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://streamnexa.pages.dev/categories?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#050914] text-slate-100 antialiased selection:bg-cyan-400/20 selection:text-cyan-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
