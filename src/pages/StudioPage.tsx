@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
   CheckCircle2,
+  Cloud,
   Copy,
   CreditCard,
   HardDrive,
@@ -15,10 +16,15 @@ import {
   Video,
 } from 'lucide-react';
 import { ASSET, CATEGORIES, COUNTRIES, LANGUAGES } from '../data/catalog';
+import {
+  fetchStorageSummaryApi,
+  fileToBase64,
+  uploadToMultiCloudApi,
+} from '../lib/cloudStorage';
 import { useSeo } from '../lib/seo';
 import { SITE_URL } from '../lib/supabase';
 import { useStore } from '../lib/store';
-import type { CategoryName, SourceType } from '../types';
+import type { CategoryName, CloudStorageProvider, SourceType } from '../types';
 
 type StudioTab = 'videos' | 'multistream' | 'profile' | 'referrals' | 'monetization';
 
@@ -66,6 +72,11 @@ export function StudioPage() {
   const [vidThumb, setVidThumb] = useState(ASSET.creatorStudio);
   const [vidSource, setVidSource] = useState<SourceType>('youtube_embed');
   const [vidUrl, setVidUrl] = useState('');
+  const [vidBackupUrl, setVidBackupUrl] = useState('');
+  const [vidProviderName, setVidProviderName] = useState('');
+  const [targetCloudId, setTargetCloudId] = useState('auto');
+  const [cloudProviders, setCloudProviders] = useState<CloudStorageProvider[]>([]);
+  const [cloudUploading, setCloudUploading] = useState(false);
   const [vidLicense, setVidLicense] = useState('Creator Original / Authorized YouTube Embed');
   const [vidDuration, setVidDuration] = useState('12:00');
   const [vidSizeMb, setVidSizeMb] = useState(0);
@@ -86,10 +97,18 @@ export function StudioPage() {
   const [webEdit, setWebEdit] = useState(currentUser?.socialLinks.website || '');
   const [copiedRef, setCopiedRef] = useState(false);
 
+  useEffect(() => {
+    fetchStorageSummaryApi(false).then((res) => {
+      if (res?.providers) {
+        setCloudProviders(res.providers.filter((p) => p.enabled));
+      }
+    });
+  }, []);
+
   useSeo({
     title: 'Creator Studio — Register, Multi-Stream & Publish Videos | STREAMNEXA',
     description:
-      'Register your free STREAMNEXA creator channel, connect YouTube Live/Twitch/Facebook Live, upload videos with clear storage limits, and track creator referrals.',
+      'Register your free STREAMNEXA creator channel, connect YouTube Live/Twitch/Facebook Live, upload videos to Multi-Cloud Storage, and track creator referrals.',
     path: '/studio',
   });
 
@@ -142,9 +161,59 @@ export function StudioPage() {
     if (!res.ok) setFeedback({ type: 'err', msg: res.error || 'Google Auth unavailable.' });
   };
 
+  const handleMultiCloudFilePick = async (file: File | null) => {
+    if (!file) return;
+    setFeedback(null);
+    if (file.size > 25 * 1024 * 1024) {
+      setFeedback({
+        type: 'err',
+        msg: 'Direct browser upload cap is 25 MB per file. For larger videos, paste your Cloudflare R2 / GCS / B2 HTTPS object URL.',
+      });
+      return;
+    }
+    setCloudUploading(true);
+    try {
+      const dataBase64 = await fileToBase64(file);
+      const res = await uploadToMultiCloudApi({
+        title: vidTitle.trim() || file.name,
+        fileName: file.name,
+        mimeType: file.type || 'video/mp4',
+        sizeBytes: file.size,
+        dataBase64,
+        targetProviderId: targetCloudId,
+        creatorUsername: currentUser?.username || 'creator',
+      });
+      if (!res.ok || !res.object) {
+        setFeedback({ type: 'err', msg: res.error || 'Multi-Cloud upload failed.' });
+        return;
+      }
+      setVidSource('multi_cloud_storage');
+      setVidUrl(res.object.url);
+      setVidBackupUrl(res.object.backupUrl || '');
+      setVidProviderName(res.object.providerName);
+      setVidSizeMb(Number((file.size / (1024 * 1024)).toFixed(2)));
+      setVidLicense(`Multi-Cloud Hosted (${res.object.providerName})`);
+      setFeedback({
+        type: 'ok',
+        msg: `Uploaded "${file.name}" to ${res.object.providerName}${
+          res.object.failoverProviderName ? ` (Failover: ${res.object.failoverProviderName})` : ''
+        }. Review details below and click Publish!`,
+      });
+    } catch {
+      setFeedback({ type: 'err', msg: 'Could not read selected file for cloud upload.' });
+    } finally {
+      setCloudUploading(false);
+    }
+  };
+
   const handlePublish = (e: React.FormEvent) => {
     e.preventDefault();
     setFeedback(null);
+    const selectedProvider =
+      vidProviderName ||
+      (vidSource === 'multi_cloud_storage'
+        ? cloudProviders.find((p) => p.id === targetCloudId)?.name || 'Cloudflare R2 Edge Bucket'
+        : undefined);
     const res = publishVideo({
       title: vidTitle,
       description: vidDesc,
@@ -155,6 +224,8 @@ export function StudioPage() {
       thumbnailUrl: vidThumb,
       sourceType: vidSource,
       embedUrl: vidUrl,
+      backupEmbedUrl: vidBackupUrl,
+      storageProviderName: selectedProvider,
       licenseType: vidLicense,
       copyrightDeclared: copyrightOk,
       duration: vidDuration,
@@ -175,6 +246,8 @@ export function StudioPage() {
     setVidTitle('');
     setVidDesc('');
     setVidUrl('');
+    setVidBackupUrl('');
+    setVidProviderName('');
     setVidSizeMb(0);
     setCopyrightOk(false);
   };
@@ -554,12 +627,15 @@ export function StudioPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs text-slate-300 mb-1">Source Type</label>
+                <label className="block text-xs text-slate-300 mb-1">Source &amp; Cloud Storage</label>
                 <select
                   value={vidSource}
                   onChange={(e) => setVidSource(e.target.value as SourceType)}
                   className="w-full bg-[#050914] border border-white/10 rounded-xl px-3 py-2 text-xs text-white"
                 >
+                  <option value="multi_cloud_storage">
+                    Multi-Cloud Storage (R2 / GCS / Supabase / B2 / Direct File)
+                  </option>
                   <option value="youtube_embed">Official YouTube Embed (0 MB)</option>
                   <option value="internet_archive">Internet Archive Licensed (0 MB)</option>
                   <option value="wikimedia_commons">Wikimedia Commons (0 MB)</option>
@@ -569,16 +645,77 @@ export function StudioPage() {
               </div>
             </div>
 
+            {vidSource === 'multi_cloud_storage' && (
+              <div className="rounded-xl bg-[#050914] border border-cyan-400/25 p-3.5 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-cyan-300 inline-flex items-center gap-1.5">
+                    <Cloud className="w-3.5 h-3.5" />
+                    Multi-Cloud Smart Upload &amp; Failover
+                  </span>
+                  {cloudUploading && (
+                    <span className="text-[11px] text-amber-300 animate-pulse">
+                      Uploading to Cloud Pool...
+                    </span>
+                  )}
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] text-slate-400 mb-1">
+                      Target Cloud Provider
+                    </label>
+                    <select
+                      value={targetCloudId}
+                      onChange={(e) => setTargetCloudId(e.target.value)}
+                      className="w-full bg-[#091022] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white"
+                    >
+                      <option value="auto">Auto Smart Route (Primary + Failover)</option>
+                      {cloudProviders.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.name} ({p.region})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[11px] text-slate-400 mb-1">
+                      Upload Video File (MP4 / WebM up to 25 MB)
+                    </label>
+                    <input
+                      type="file"
+                      accept="video/mp4,video/webm,video/ogg"
+                      disabled={cloudUploading}
+                      onChange={(e) => handleMultiCloudFilePick(e.target.files?.[0] || null)}
+                      className="w-full bg-[#091022] border border-white/10 rounded-lg px-2.5 py-1 text-[11px] text-slate-300 file:mr-2 file:py-0.5 file:px-2 file:rounded file:border-0 file:bg-cyan-400/20 file:text-cyan-300"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] text-slate-400 mb-1">
+                    Optional Secondary Cloud Failover URL (Mirror Bucket)
+                  </label>
+                  <input
+                    type="url"
+                    value={vidBackupUrl}
+                    onChange={(e) => setVidBackupUrl(e.target.value)}
+                    placeholder="https://f004.backblazeb2.com/file/streamnexa-backup/video.mp4"
+                    className="w-full bg-[#091022] border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white"
+                  />
+                </div>
+              </div>
+            )}
+
             <div>
               <label className="block text-xs text-slate-300 mb-1">
-                Authorized Video / Embed URL (YouTube watch/embed or Archive embed) *
+                Video / Cloud Object / Embed URL *
               </label>
               <input
-                type="url"
+                type="text"
                 required
                 value={vidUrl}
                 onChange={(e) => setVidUrl(e.target.value)}
-                placeholder="https://www.youtube.com/watch?v=... or https://archive.org/embed/..."
+                placeholder="https://www.youtube.com/watch?v=... or https://media-r2.../video.mp4"
                 className="w-full bg-[#050914] border border-white/10 rounded-xl px-3 py-2 text-xs text-white"
               />
             </div>

@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://streamnexa.pages.dev/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://streamnexa.pages.dev/live</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://streamnexa.pages.dev/movies</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://streamnexa.pages.dev/series</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://streamnexa.pages.dev/music</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://streamnexa.pages.dev/gaming</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://streamnexa.pages.dev/creators</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://streamnexa.pages.dev/channels</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://streamnexa.pages.dev/categories</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://streamnexa.pages.dev/trending</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://streamnexa.pages.dev/about</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://streamnexa.pages.dev/blog</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://streamnexa.cloud.run/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://streamnexa.cloud.run/live</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://streamnexa.cloud.run/movies</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://streamnexa.cloud.run/series</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://streamnexa.cloud.run/music</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://streamnexa.cloud.run/gaming</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://streamnexa.cloud.run/creators</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://streamnexa.cloud.run/channels</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://streamnexa.cloud.run/categories</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://streamnexa.cloud.run/trending</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://streamnexa.cloud.run/about</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://streamnexa.cloud.run/blog</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <!-- Dedicated SEO Landing Pages -->
-  <url><loc>https://streamnexa.pages.dev/free-live-streaming</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://streamnexa.pages.dev/multi-streaming-platform</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://streamnexa.pages.dev/free-creator-channel</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://streamnexa.pages.dev/movie-streaming</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://streamnexa.pages.dev/live-tv</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://streamnexa.pages.dev/gaming-streaming</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://streamnexa.pages.dev/music-videos</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://streamnexa.pages.dev/video-creators</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://streamnexa.pages.dev/creators/india</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://streamnexa.pages.dev/creators/worldwide</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://streamnexa.cloud.run/free-live-streaming</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://streamnexa.cloud.run/multi-streaming-platform</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://streamnexa.cloud.run/free-creator-channel</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://streamnexa.cloud.run/movie-streaming</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://streamnexa.cloud.run/live-tv</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://streamnexa.cloud.run/gaming-streaming</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://streamnexa.cloud.run/music-videos</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://streamnexa.cloud.run/video-creators</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://streamnexa.cloud.run/creators/india</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://streamnexa.cloud.run/creators/worldwide</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <!-- Legal & Copyright -->
-  <url><loc>https://streamnexa.pages.dev/legal/privacy</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://streamnexa.pages.dev/legal/terms</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://streamnexa.pages.dev/legal/cookies</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://streamnexa.pages.dev/legal/copyright</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://streamnexa.cloud.run/legal/privacy</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://streamnexa.cloud.run/legal/terms</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://streamnexa.cloud.run/legal/cookies</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://streamnexa.cloud.run/legal/copyright</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

@@ -266,7 +266,7 @@ export function HomePage() {
                 Featured Global Creators
               </h2>
               <p className="text-xs text-slate-400 mt-1">
-                Every creator receives a public indexable URL: streamnexa.pages.dev/creator/username
+                Every creator receives a public indexable URL: streamnexa.cloud.run/creator/username
               </p>
             </div>
             <Link to="/creators" className="text-xs font-medium text-cyan-300 hover:underline">

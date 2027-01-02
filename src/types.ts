@@ -15,7 +15,55 @@ export type SourceType =
   | 'wikimedia_commons'
   | 'nasa_media'
   | 'authorized_stream'
+  | 'multi_cloud_storage'
   | 'creator_upload';
+
+export type CloudProviderType =
+  | 'cloudflare_r2'
+  | 'supabase_storage'
+  | 'google_cloud_storage'
+  | 'backblaze_b2'
+  | 'aws_s3'
+  | 'cloud_run_vault';
+
+export type RoutingStrategy = 'primary_failover' | 'least_used' | 'zero_egress';
+
+export interface CloudStorageProvider {
+  id: string;
+  name: string;
+  type: CloudProviderType;
+  region: string;
+  bucketName: string;
+  publicBaseUrl: string;
+  quotaBytes: number;
+  usedBytes: number;
+  zeroEgress: boolean;
+  enabled: boolean;
+  isPrimary: boolean;
+  healthStatus: 'healthy' | 'standby_configured' | 'degraded';
+  lastLatencyMs: number;
+  lastCheckedAt: string;
+  notes: string;
+  hasCredentials?: boolean;
+  accessKeyPreview?: string;
+}
+
+export interface CloudStorageObject {
+  id: string;
+  title: string;
+  fileName: string;
+  mimeType: string;
+  sizeBytes: number;
+  providerId: string;
+  providerName: string;
+  failoverProviderId?: string;
+  failoverProviderName?: string;
+  url: string;
+  backupUrl?: string;
+  creatorUsername: string;
+  isLocalBinary: boolean;
+  createdAt: string;
+}
 
 export type UserRole = 'viewer' | 'creator' | 'admin';
 
@@ -67,6 +115,8 @@ export interface VideoItem {
   thumbnailUrl: string;
   sourceType: SourceType;
   embedUrl: string;
+  backupEmbedUrl?: string;
+  storageProviderName?: string;
   licenseType: string;
   copyrightDeclared: boolean;
   duration: string;

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { SITE_URL } from './supabase';
 
 interface SeoOptions {
@@ -21,10 +21,10 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
 }
 
 export function useSeo({ title, description, path, image, type = 'website', jsonLd }: SeoOptions) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const cleanPath = path.startsWith('/') ? path : `/${path}`;
     const canonicalUrl = `${SITE_URL}${cleanPath === '/' ? '/' : cleanPath}`;
-    const ogImage = image?.startsWith('http') ? image : `${SITE_URL}/assets/hero-cinema.jpg`;
+    const ogImage = image?.startsWith('http') ? image : `${SITE_URL}/assets/hero-cinema.webp`;
 
     document.title = title;
     upsertMeta('name', 'description', description);

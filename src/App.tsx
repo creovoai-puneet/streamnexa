@@ -31,14 +31,14 @@ export function App() {
         <Layout>
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/live" element={<CatalogPage mode="live" />} />
-            <Route path="/movies" element={<CatalogPage mode="movies" />} />
-            <Route path="/series" element={<CatalogPage mode="series" />} />
-            <Route path="/music" element={<CatalogPage mode="music" />} />
-            <Route path="/gaming" element={<CatalogPage mode="gaming" />} />
-            <Route path="/channels" element={<CatalogPage mode="channels" />} />
-            <Route path="/categories" element={<CatalogPage mode="categories" />} />
-            <Route path="/trending" element={<CatalogPage mode="trending" />} />
+            <Route path="/live" element={<CatalogPage key="live" mode="live" />} />
+            <Route path="/movies" element={<CatalogPage key="movies" mode="movies" />} />
+            <Route path="/series" element={<CatalogPage key="series" mode="series" />} />
+            <Route path="/music" element={<CatalogPage key="music" mode="music" />} />
+            <Route path="/gaming" element={<CatalogPage key="gaming" mode="gaming" />} />
+            <Route path="/channels" element={<CatalogPage key="channels" mode="channels" />} />
+            <Route path="/categories" element={<CatalogPage key="categories" mode="categories" />} />
+            <Route path="/trending" element={<CatalogPage key="trending" mode="trending" />} />
 
             <Route path="/watch/:id" element={<WatchPage />} />
             <Route path="/creators" element={<CreatorsDirectoryPage />} />

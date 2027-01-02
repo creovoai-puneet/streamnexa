@@ -160,7 +160,7 @@ export const INITIAL_CREATORS: CreatorProfile[] = [
   },
   {
     id: 'creator-openmusic',
-    email: 'music-commons@streamnexa.pages.dev',
+    email: 'music-commons@streamnexa.cloud.run',
     username: 'commons-soundstage',
     displayName: 'Commons Soundstage',
     channelName: 'Open Classical & Focus Music',
@@ -553,7 +553,7 @@ export const SEO_LANDING_PAGES: SeoLandingDefinition[] = [
       'Launch a free creator channel with custom profile URL, banner, YouTube channel sync, video collections, and referral tracking on STREAMNEXA.',
     headline: 'Launch Your Free Global Creator Channel',
     subheadline:
-      'Claim streamnexa.pages.dev/creator/yourname — complete with custom banner, video library, social links, and organic Google search visibility.',
+      'Claim streamnexa.cloud.run/creator/yourname — complete with custom banner, video library, social links, and organic Google search visibility.',
     badge: 'Free Creator Channel',
     highlights: [
       { title: 'Dedicated Public URL', body: 'Share one clean link across Instagram, YouTube, X, and WhatsApp for all your streams and videos.' },
@@ -774,7 +774,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     sections: [
       {
         heading: 'Verify Your Property in Google Search Console',
-        body: 'Add your Cloudflare Pages domain (streamnexa.pages.dev) in Google Search Console, submit /sitemap.xml, and monitor Core Web Vitals and index coverage weekly.',
+        body: 'Add your Cloudflare Pages domain (streamnexa.cloud.run) in Google Search Console, submit /sitemap.xml, and monitor Core Web Vitals and index coverage weekly.',
       },
       {
         heading: 'Create Intent-Matched Category & Regional Pages',

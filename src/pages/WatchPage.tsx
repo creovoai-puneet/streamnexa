@@ -5,10 +5,12 @@ import {
   Bookmark,
   BookmarkCheck,
   CheckCircle2,
+  Cloud,
   Flag,
   Share2,
   ShieldCheck,
 } from 'lucide-react';
+import { isDirectPlayableMediaUrl } from '../lib/cloudStorage';
 import { buildBreadcrumbSchema, useSeo } from '../lib/seo';
 import { SITE_URL } from '../lib/supabase';
 import { useStore } from '../lib/store';
@@ -34,8 +36,10 @@ export function WatchPage() {
   const [reportEmail, setReportEmail] = useState('');
   const [reportSubmitted, setReportSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [usingBackupCloud, setUsingBackupCloud] = useState(false);
 
   useEffect(() => {
+    setUsingBackupCloud(false);
     if (video?.id) {
       recordVideoView(video.id);
     }
@@ -126,13 +130,37 @@ export function WatchPage() {
         {/* Player + Details */}
         <div className="lg:col-span-8 space-y-5">
           <div className="rounded-2xl overflow-hidden bg-black border border-white/10 shadow-2xl aspect-video">
-            <iframe
-              src={video.embedUrl}
-              title={video.title}
-              className="w-full h-full border-0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-              allowFullScreen
-            />
+            {isDirectPlayableMediaUrl(
+              usingBackupCloud && video.backupEmbedUrl ? video.backupEmbedUrl : video.embedUrl,
+              video.sourceType
+            ) ? (
+              <video
+                key={usingBackupCloud ? 'backup' : 'primary'}
+                src={
+                  usingBackupCloud && video.backupEmbedUrl ? video.backupEmbedUrl : video.embedUrl
+                }
+                poster={video.thumbnailUrl}
+                controls
+                playsInline
+                preload="metadata"
+                onError={() => {
+                  if (!usingBackupCloud && video.backupEmbedUrl) {
+                    setUsingBackupCloud(true);
+                  }
+                }}
+                className="w-full h-full object-contain bg-black"
+              />
+            ) : (
+              <iframe
+                src={
+                  usingBackupCloud && video.backupEmbedUrl ? video.backupEmbedUrl : video.embedUrl
+                }
+                title={video.title}
+                className="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                allowFullScreen
+              />
+            )}
           </div>
 
           <div className="space-y-4">
@@ -144,6 +172,21 @@ export function WatchPage() {
                 <ShieldCheck className="w-3.5 h-3.5" />
                 {video.licenseType}
               </span>
+              {video.storageProviderName && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">
+                  <Cloud className="w-3.5 h-3.5" />
+                  {usingBackupCloud ? `Failover Mirror Active` : video.storageProviderName}
+                </span>
+              )}
+              {video.backupEmbedUrl && (
+                <button
+                  type="button"
+                  onClick={() => setUsingBackupCloud((v) => !v)}
+                  className="px-2.5 py-1 rounded-full text-[11px] bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10"
+                >
+                  {usingBackupCloud ? 'Switch to Primary Cloud' : 'Switch to Failover Cloud'}
+                </button>
+              )}
               <span className="text-xs text-slate-400 ml-auto">
                 {video.views} recorded views • {video.language} • {video.country}
               </span>

@@ -133,6 +133,8 @@ interface PublishVideoInput {
   thumbnailUrl: string;
   sourceType: SourceType;
   embedUrl: string;
+  backupEmbedUrl?: string;
+  storageProviderName?: string;
   licenseType: string;
   copyrightDeclared: boolean;
   duration: string;
@@ -151,6 +153,15 @@ interface StoreContextValue {
   updateCurrentProfile: (patch: Partial<CreatorProfile>) => void;
   deleteCurrentAccount: () => Promise<void>;
   publishVideo: (input: PublishVideoInput) => { ok: boolean; error?: string; video?: VideoItem };
+  adminPublishCloudVideo: (input: {
+    title: string;
+    description: string;
+    category: CategoryName;
+    embedUrl: string;
+    backupEmbedUrl?: string;
+    storageProviderName?: string;
+    fileSizeBytes?: number;
+  }) => VideoItem;
   updateVideoStatus: (id: string, status: VideoItem['status']) => void;
   toggleVideoFeatured: (id: string) => void;
   deleteVideo: (id: string) => void;
@@ -434,8 +445,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     if (input.title.trim().length < 3) return { ok: false, error: 'Video title must be at least 3 characters.' };
 
     const normalizedUrl = normalizeEmbedUrl(input.embedUrl);
-    if (!normalizedUrl.startsWith('https://')) {
-      return { ok: false, error: 'Please provide a valid HTTPS authorized embed or media URL.' };
+    const isValidUrl =
+      normalizedUrl.startsWith('https://') ||
+      normalizedUrl.startsWith('/api/storage/files/') ||
+      normalizedUrl.startsWith('http://localhost:');
+    if (!isValidUrl) {
+      return {
+        ok: false,
+        error: 'Please provide a valid HTTPS media/embed URL or upload via Multi-Cloud Storage.',
+      };
     }
 
     const dup = checkDuplicateVideo(input.title, normalizedUrl);
@@ -471,7 +489,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       thumbnailUrl: input.thumbnailUrl.trim() || ASSET.creatorStudio,
       sourceType: input.sourceType,
       embedUrl: normalizedUrl,
-      licenseType: input.licenseType.trim() || 'Creator Original / Authorized Embed',
+      backupEmbedUrl: input.backupEmbedUrl?.trim() || undefined,
+      storageProviderName: input.storageProviderName?.trim() || undefined,
+      licenseType: input.licenseType.trim() || 'Creator Original / Multi-Cloud Hosted',
       copyrightDeclared: true,
       duration: input.duration.trim() || '10:00',
       fileSizeBytes: Math.max(0, input.fileSizeBytes),
@@ -491,6 +511,57 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }));
 
     return { ok: true, video };
+  };
+
+  const adminPublishCloudVideo = (input: {
+    title: string;
+    description: string;
+    category: CategoryName;
+    embedUrl: string;
+    backupEmbedUrl?: string;
+    storageProviderName?: string;
+    fileSizeBytes?: number;
+  }): VideoItem => {
+    const firstCreator = state.creators[0];
+    const slug = `${input.title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '')}-${Date.now().toString().slice(-4)}`;
+
+    const video: VideoItem = {
+      id: `vid-${Date.now()}`,
+      creatorId: firstCreator?.id || 'admin-channel',
+      creatorUsername: firstCreator?.username || 'open-cinema-india',
+      creatorName: firstCreator?.channelName || 'STREAMNEXA Official Cloud',
+      title: input.title.trim(),
+      slug,
+      description: input.description.trim() || 'Multi-cloud hosted verified stream.',
+      category: input.category,
+      language: 'English',
+      country: 'India',
+      tags: ['multi-cloud', input.category.toLowerCase(), 'streamnexa'],
+      thumbnailUrl: ASSET.heroCinema,
+      sourceType: 'multi_cloud_storage',
+      embedUrl: normalizeEmbedUrl(input.embedUrl),
+      backupEmbedUrl: input.backupEmbedUrl?.trim() || undefined,
+      storageProviderName: input.storageProviderName || 'Cloudflare R2 Edge Bucket',
+      licenseType: 'Verified Multi-Cloud Object',
+      copyrightDeclared: true,
+      duration: '08:30',
+      fileSizeBytes: Math.max(0, input.fileSizeBytes || 0),
+      status: 'published',
+      featured: true,
+      views: 1,
+      isLive: input.category === 'Live Channels',
+      createdAt: new Date().toISOString(),
+    };
+
+    setState((prev) => ({
+      ...prev,
+      videos: [video, ...prev.videos],
+    }));
+
+    return video;
   };
 
   const updateVideoStatus = (id: string, status: VideoItem['status']) => {
@@ -663,6 +734,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         updateCurrentProfile,
         deleteCurrentAccount,
         publishVideo,
+        adminPublishCloudVideo,
         updateVideoStatus,
         toggleVideoFeatured,
         deleteVideo,

@@ -15,4 +15,4 @@ export const supabase: SupabaseClient | null = isSupabaseConfigured
     })
   : null;
 
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://streamnexa.pages.dev').replace(/\/$/, '');
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://streamnexa.cloud.run').replace(/\/$/, '');

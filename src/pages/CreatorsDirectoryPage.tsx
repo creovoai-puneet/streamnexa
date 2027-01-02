@@ -63,7 +63,7 @@ export function CreatorsDirectoryPage() {
           </h1>
           <p className="text-sm text-slate-400 mt-1.5 max-w-2xl">
             Browse verified open-licensed showcase channels and independent creators. Claim your own free public profile URL at{' '}
-            <code className="text-cyan-300">streamnexa.pages.dev/creator/username</code>.
+            <code className="text-cyan-300">streamnexa.cloud.run/creator/username</code>.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

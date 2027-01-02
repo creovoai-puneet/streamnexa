@@ -142,7 +142,7 @@ export function LegalPage({ section }: LegalPageProps) {
                 required
                 value={contentUrl}
                 onChange={(e) => setContentUrl(e.target.value)}
-                placeholder="https://streamnexa.pages.dev/watch/..."
+                placeholder="https://streamnexa.cloud.run/watch/..."
                 className="w-full bg-[#050914] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white"
               />
             </div>
